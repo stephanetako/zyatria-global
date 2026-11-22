@@ -6,7 +6,9 @@
 
 ---
 import '../styles/zx-styles.css';
+import Seo from '../components/Seo.astro';
 import { stripeLinks, getPaymentLink } from '../config/stripe-links';
+import '../styles/overrides.css';
 ---
 
 <!DOCTYPE html>
@@ -14,11 +16,12 @@ import { stripeLinks, getPaymentLink } from '../config/stripe-links';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tarifs - ZyatrIA Global</title>
-  <meta name="description" content="Plans Starter, Professional et Enterprise. De 102$ à 698$ CA/mois. Garantie 30 jours.">
+  <Seo title="Tarifs - ZyatrIA Global" description="Plans Starter, Professional et Enterprise. De 102$ à 698$ CA/mois. Garantie 30 jours." image="/og-image.png" />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>import '../scripts/enhance.js';</script>
 </head>
 <body>
 

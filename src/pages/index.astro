@@ -5,9 +5,11 @@
 
 ---
 import '../styles/zx-styles.css';
+import Seo from '../components/Seo.astro';
 import '../styles/color-override.css';
 import ChatbotWidget from '../components/ChatbotWidget.astro';
 import { stripeLinks, getPaymentLink } from '../config/stripe-links';
+import '../styles/overrides.css';
 ---
 
 <!DOCTYPE html>
@@ -15,8 +17,8 @@ import { stripeLinks, getPaymentLink } from '../config/stripe-links';
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZyatrIA Global - Agents IA Autonomes pour Entreprises</title>
-<meta name="description" content="Déployez des agents IA en 7-15 jours. Automatisez la réception, qualification, rendez-vous et support client. Entreprise canadienne basée au Québec.">
+<Seo title="ZyatrIA Global - Agents IA Autonomes pour Entreprises" description="Déployez des agents IA en 7-15 jours. Automatisez la réception, qualification, rendez-vous et support client. Entreprise canadienne basée au Québec." image="/og-image-home.png" />
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -43,6 +45,7 @@ color: #1B4D6E !important;
 color: #1B4D6E !important;
 }
 </style>
+<script>import '../scripts/enhance.js';</script>
 </head>
 <body>
 
@@ -71,17 +74,27 @@ color: #1B4D6E !important;
 
 <!-- 01 - Hero -->
 <section id="accueil" class="zx-sec zx-hero">
-<div class="zx-wrap" style="max-width:900px;margin:0 auto;text-align:center">
-<div class="zx-kicker">🇨🇦 Entreprise Canadienne | Québec — IA sans frontières</div>
-<h1 class="zx-h1" style="background: linear-gradient(135deg, #1B4D6E 0%, #D97B45 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Transformez Votre Entreprise <span style="display:block">Avec l'IA Intelligente</span></h1>
-<p class="zx-lead" style="margin-left:auto;margin-right:auto">
+<div class="zx-wrap zx-hero-grid">
+<div class="zx-hero-copy">
+<div class="zx-kicker">🇨🇦 Entreprise canadienne — Québec</div>
+<h1 class="zx-h1">Des agents IA pour automatiser votre entreprise</h1>
+<p class="zx-lead">
 Nous déployons des agents IA en 7 à 15 jours pour automatiser votre réception, la qualification
 de vos prospects, la prise de rendez-vous et le support client — sans embauche, sans formation,
 avec des résultats mesurables dès la première semaine.
 </p>
-<div class="zx-cta-row" style="justify-content:center">
-<a href="mailto:ZyatrIA.contact@gmail.com" class="zx-btn">Réserver une consultation gratuite</a>
+<div class="zx-cta-row">
+<a href="mailto:ZyatrIA.contact@gmail.com" class="zx-btn">Réserver une démo gratuite</a>
 <a href="#micro-agents" class="zx-btn zx-btn-ghost">Voir les micro-agents</a>
+</div>
+<ul class="zx-hero-checks">
+<li>Aucun engagement</li>
+<li>Opérationnel en 7 à 15 jours</li>
+<li>Support en français</li>
+</ul>
+</div>
+<div class="zx-hero-visual">
+<img src="/hero-dashboard-brand.svg" alt="Aperçu du tableau de bord des agents IA de ZyatrIA Global : conversion, temps de réponse et agents actifs" width="800" height="600" fetchpriority="high" />
 </div>
 </div>
 </section>
@@ -578,10 +591,10 @@ Tout ce qu'il faut pour comprendre et déployer vos agents IA, au même endroit.
 <div class="zx-wrap">
 <h2 class="zx-h2">Vos concurrents automatisent déjà.</h2>
 <p class="zx-lead">
-Réservez une consultation gratuite de 30 minutes avec notre équipe. Réponse garantie en moins de 24 heures.
+Réservez une démo gratuite de 30 minutes avec notre équipe. Réponse garantie en moins de 24 heures.
 </p>
 <div class="zx-cta-row">
-<a href="mailto:ZyatrIA.contact@gmail.com" class="zx-btn">Démarrer ma démo gratuite</a>
+<a href="mailto:ZyatrIA.contact@gmail.com" class="zx-btn">Réserver une démo gratuite</a>
 <a href="/test-chat" class="zx-btn zx-btn-ghost">Tester un agent</a>
 </div>
 <div class="zx-checks">

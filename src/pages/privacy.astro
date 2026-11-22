@@ -1,7 +1,9 @@
 
 ---
 import '../styles/zx-styles.css';
+import Seo from '../components/Seo.astro';
 import '../styles/color-override.css';
+import '../styles/overrides.css';
 ---
 
 <!DOCTYPE html>
@@ -9,11 +11,12 @@ import '../styles/color-override.css';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Politique de confidentialité - ZyatrIA Global</title>
-  <meta name="description" content="Politique de confidentialité de ZyatrIA Global : comment nous collectons, utilisons et protégeons vos données personnelles.">
+  <Seo title="Politique de confidentialité - ZyatrIA Global" description="Politique de confidentialité de ZyatrIA Global : comment nous collectons, utilisons et protégeons vos données personnelles." image="/og-image.png" />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>import '../scripts/enhance.js';</script>
 </head>
 <body>
 

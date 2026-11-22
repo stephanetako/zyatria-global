@@ -1,7 +1,9 @@
 
 ---
 import '../styles/zx-styles.css';
+import Seo from '../components/Seo.astro';
 import '../styles/color-override.css';
+import '../styles/overrides.css';
 ---
 
 <!DOCTYPE html>
@@ -9,11 +11,12 @@ import '../styles/color-override.css';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Conditions d'utilisation - ZyatrIA Global</title>
-  <meta name="description" content="Conditions d'utilisation de ZyatrIA Global : modalités d'accès et d'usage de nos services d'agents IA.">
+  <Seo title="Conditions d'utilisation - ZyatrIA Global" description="Conditions d'utilisation de ZyatrIA Global : modalités d'accès et d'usage de nos services d'agents IA." image="/og-image.png" />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>import '../scripts/enhance.js';</script>
 </head>
 <body>
 

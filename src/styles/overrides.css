@@ -1,0 +1,979 @@
+/* ==========================================================================
+   ZyatrIA Global — Couche de raffinement design
+   Fichier d'override non destructif : ne touche à aucun contenu.
+   Installation : ajouter UNE ligne dans le <head>, APRÈS les CSS existants :
+     <link rel="stylesheet" href="/overrides.css">
+   Retrait : supprimer cette ligne. Aucun effet de bord.
+
+   Chaque bloc corrige un défaut constaté dans le CSS livré.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. JETONS — contraste et cohérence
+   --text-tertiary (#73828D) et --text-placeholder (#A5B1BA) échouent
+   au ratio 4.5:1 sur blanc. On fonce pour passer AA.
+   -------------------------------------------------------------------------- */
+:root {
+  --text-tertiary: #5F6E79;
+  --text-muted: #5F6E79;
+  --text-placeholder: #78868F;
+  --border: #E1E6EA;
+  --border-light: #EAEEF1;
+  --shadow-sm: 0 1px 2px rgba(23, 35, 45, .05);
+  --shadow-md: 0 6px 20px rgba(23, 35, 45, .08);
+  --shadow-lg: 0 16px 48px rgba(23, 35, 45, .12);
+  --radius-lg: 14px;
+  --radius-md: 12px;
+  --radius-xl: 20px;
+  --zx-accent-line: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   2. BASE
+   -------------------------------------------------------------------------- */
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: rgba(27, 77, 110, .14);
+}
+
+/* Ancres : sans ça, #tarifs / #contact se cachent sous le header sticky. */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+/* Focus clavier visible et homogène (le CSS d'origine n'en a aucun). */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: 3px !important;
+  box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. RYTHME DES SECTIONS
+   -------------------------------------------------------------------------- */
+.zx-sec {
+  padding: clamp(3.5rem, 7vw, 6.5rem) 2rem;
+}
+
+.zx-wrap {
+  max-width: 1200px;
+}
+
+.zx-hero {
+  padding-top: clamp(6rem, 11vw, 9rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+  background-color: var(--bg-primary) !important;
+  background-image: radial-gradient(900px 460px at 50% -12%, rgba(27, 77, 110, .10), transparent 72%) !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. TYPOGRAPHIE
+   Le H1 du site est en texte dégradé (background-clip:text + fill transparent).
+   Problème : illisible en mode contraste forcé, à l'impression, et si le
+   navigateur ne supporte pas le clip, le titre devient INVISIBLE.
+   On repasse en aplat, avec un rythme typographique plus affirmé.
+   -------------------------------------------------------------------------- */
+.zx-h1 {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--primary) !important;
+  font-size: clamp(2.4rem, 5.6vw, 4rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.035em !important;
+  line-height: 1.04 !important;
+  text-wrap: balance;
+  margin-bottom: 1.25rem;
+}
+
+.zx-h2 {
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.15;
+  text-wrap: balance;
+  margin-bottom: .875rem;
+}
+
+.zx-h1 span {
+  display: block !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--primary) !important;
+}
+
+.zx-lead {
+  font-size: clamp(1.02rem, 1.4vw, 1.15rem);
+  line-height: 1.65;
+  max-width: 64ch;
+  text-wrap: pretty;
+  color: var(--text-secondary);
+}
+
+.zx-card h3,
+.zx-feature-item h3 {
+  text-wrap: balance;
+}
+
+.zx-card p,
+.zx-desc,
+.zx-faq-answer-content {
+  text-wrap: pretty;
+}
+
+/* Tous les liens « Découvrir → » étaient en texte dégradé : même problème
+   d'accessibilité que le H1, et visuellement bavard. Aplat + flèche animée. */
+a.zx-link,
+.zx-card-link {
+  color: var(--primary) !important;
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  font-weight: 600;
+  font-size: .9375rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .125rem 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color .18s ease, gap .18s ease;
+}
+
+a.zx-link:hover,
+.zx-card-link:hover {
+  opacity: 1 !important;
+  border-bottom-color: currentColor;
+  gap: .55rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. BOUTONS
+   Hauteur de clic < 44 px sur .zx-btn-sm : trop petit au doigt.
+   -------------------------------------------------------------------------- */
+.zx-btn {
+  min-height: 48px;
+  padding: .8125rem 1.6rem;
+  border-radius: 10px;
+  font-size: .9375rem;
+  font-weight: 600;
+  letter-spacing: .005em;
+  box-shadow: 0 1px 2px rgba(27, 77, 110, .18);
+  transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+.zx-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(27, 77, 110, .22);
+}
+
+.zx-btn-sm {
+  min-height: 40px;
+  padding: .5rem 1rem;
+  font-size: .875rem;
+}
+
+.zx-btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+.zx-btn-ghost:hover {
+  background: var(--bg-secondary);
+  border-color: rgba(27, 77, 110, .35);
+}
+
+/* Le media query d'origine force width:100% sur TOUS les boutons en mobile,
+   y compris celui du header : on rétablit. */
+.zx-nav .zx-btn {
+  width: auto !important;
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   6. HEADER + NAVIGATION MOBILE
+   Défaut majeur : sous 768 px, .zx-nav passe en colonne. Le header est
+   position:sticky → il reste collé avec 6 liens empilés, soit ~380 px de
+   hauteur permanente, sans menu burger. On corrige via overrides.css
+   + enhance.js (qui injecte le bouton).
+   -------------------------------------------------------------------------- */
+.zx-header {
+  background: rgba(255, 255, 255, .82);
+  backdrop-filter: saturate(180%) blur(12px);
+  -webkit-backdrop-filter: saturate(180%) blur(12px);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.zx-header.scrolled {
+  box-shadow: 0 1px 3px rgba(23, 35, 45, .06);
+}
+
+.zx-nav {
+  padding: .875rem 2rem;
+  max-width: 1200px;
+}
+
+.zx-nav-links {
+  gap: 1.75rem;
+}
+
+.zx-nav-links a {
+  font-size: .9375rem;
+  position: relative;
+}
+
+.zx-nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -4px;
+  height: 2px;
+  background: var(--primary);
+  border-radius: 2px;
+  transition: right .22s ease;
+}
+
+.zx-nav-links a:hover {
+  color: var(--text-primary) !important;
+}
+
+.zx-nav-links a:hover::after {
+  right: 0;
+}
+
+.zx-lang-toggle {
+  min-height: 40px;
+  padding: .4rem .75rem;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+.zx-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.zx-burger span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  margin: 0 auto;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform .22s ease, opacity .18s ease;
+}
+
+.zx-nav-open .zx-burger span:nth-child(1) {
+  transform: translateY(6px) rotate(45deg);
+}
+
+.zx-nav-open .zx-burger span:nth-child(2) {
+  opacity: 0;
+}
+
+.zx-nav-open .zx-burger span:nth-child(3) {
+  transform: translateY(-6px) rotate(-45deg);
+}
+
+@media (max-width: 900px) {
+  .zx-nav {
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .75rem 1.25rem;
+  }
+
+  .zx-burger {
+    display: flex;
+  }
+
+  .zx-lang-toggle {
+    display: none;
+  }
+
+  .zx-nav-links {
+    display: none !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    order: 10;
+    flex-basis: 100%;
+    margin-top: .5rem;
+    border-top: 1px solid var(--border-light);
+    padding-top: .5rem;
+  }
+
+  .zx-nav-open .zx-nav-links {
+    display: flex !important;
+  }
+
+  .zx-nav-links a {
+    padding: .875rem .25rem;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .zx-nav-links a::after {
+    display: none;
+  }
+
+  .logo img {
+    height: 44px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. BANDEAU HÉRO — kicker
+   -------------------------------------------------------------------------- */
+.zx-kicker {
+  background: rgba(27, 77, 110, .06) !important;
+  border: 1px solid rgba(27, 77, 110, .14);
+  color: var(--primary) !important;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  padding: .5rem 1rem;
+  border-radius: 999px;
+}
+
+.zx-cta-row {
+  gap: .75rem;
+}
+
+.zx-checks {
+  gap: 1.5rem;
+  font-size: .875rem;
+}
+
+.zx-checks span::before {
+  content: "✓";
+  color: var(--primary);
+  font-weight: 700;
+  margin-right: .4rem;
+}
+
+/* --------------------------------------------------------------------------
+   8. GRILLE DE CHIFFRES (150+ / 98% / 7-15j / 2,5M+)
+   Défaut majeur : le style inline impose repeat(4,1fr) SANS media query.
+   En mobile, 4 colonnes × 40 px de padding écrasent le contenu.
+   C'est le pire défaut responsive de la page.
+   -------------------------------------------------------------------------- */
+.zx-sec [style*="repeat(4,1fr)"] {
+  gap: clamp(12px, 2vw, 24px) !important;
+}
+
+.zx-sec [style*="repeat(4,1fr)"] > div {
+  padding: clamp(20px, 3.2vw, 32px) !important;
+  border-radius: 16px !important;
+  border-color: var(--border-light) !important;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.zx-sec [style*="repeat(4,1fr)"] > div:hover {
+  border-color: rgba(27, 77, 110, .22) !important;
+  box-shadow: var(--shadow-md);
+}
+
+/* Barre dégradée au survol de ces cartes : gadget, on la neutralise. */
+.zx-sec div[style*="grid-template-columns"] > div::before {
+  content: none !important;
+}
+
+.zx-sec [style*="repeat(4,1fr)"] b {
+  font-size: clamp(1.75rem, 4.6vw, 2.6rem) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em !important;
+}
+
+.zx-sec [style*="repeat(4,1fr)"] small {
+  font-size: .875rem !important;
+  line-height: 1.35 !important;
+}
+
+@media (max-width: 900px) {
+  .zx-sec [style*="repeat(4,1fr)"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+    max-width: 640px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .zx-sec [style*="repeat(4,1fr)"] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. CARTES
+   Deux couches de CSS se battaient ici : bordure dégradée au survol via
+   mask-composite, gradient sur les tags cyclés par nth-child(1/2/3), puis un
+   bloc !important dans le <head>. Résultat : les tags des cartes 4, 5 et 6
+   n'avaient AUCUN fond (le cycle s'arrête à 3), et le bloc !important
+   écrasait les couleurs de tag en navy partout. On repart sur un système
+   unique et prévisible.
+   -------------------------------------------------------------------------- */
+.zx-cards {
+  gap: clamp(16px, 2vw, 24px);
+  margin-top: clamp(2rem, 3.5vw, 3rem);
+}
+
+.zx-card {
+  padding: clamp(1.5rem, 2.4vw, 2rem);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light) !important;
+  box-shadow: 0 1px 2px rgba(23, 35, 45, .04);
+  transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+/* Neutralise le faux cadre dégradé (masque XOR) : instable, invisible
+   sur Firefox/Safari anciens, et responsable du clignotement au survol. */
+.zx-card::before {
+  content: none !important;
+}
+
+.zx-card:hover {
+  transform: translateY(-2px) !important;
+  border-color: rgba(27, 77, 110, .22) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+
+.zx-card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+  margin: .875rem 0 .625rem;
+}
+
+.zx-card p {
+  margin-bottom: 1rem;
+  font-size: .9688rem;
+  line-height: 1.6;
+}
+
+.zx-card ul {
+  margin: 1.125rem 0 1.25rem;
+}
+
+.zx-card ul li {
+  padding: .4375rem 0;
+  font-size: .9375rem;
+  align-items: flex-start;
+  line-height: 1.45;
+}
+
+.zx-card ul li::before {
+  content: "✓";
+  flex: 0 0 auto;
+  color: var(--primary);
+  font-weight: 700;
+  margin-top: .05em;
+}
+
+/* Tags : une seule règle, pour les 6 cartes comme pour les autres sections.
+   Sélecteur "body .zx-tag" : nécessaire pour battre la règle !important de
+   color-override.css ([class*="tag"]), qui est chargée séparément et peut
+   arriver après ce fichier dans le bundle Astro. */
+body .zx-tag {
+  display: inline-block;
+  padding: .3125rem .8125rem;
+  background: rgba(27, 77, 110, .07) !important;
+  color: var(--primary) !important;
+  border: 1px solid rgba(27, 77, 110, .12) !important;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .015em;
+  margin-bottom: .25rem;
+}
+
+body .zx-card .zx-tag {
+  background: rgba(27, 77, 110, .07) !important;
+  color: var(--primary) !important;
+  border: 1px solid rgba(27, 77, 110, .12) !important;
+}
+
+/* Icônes emoji : on ne peut pas les remplacer en CSS pur, mais on normalise
+   leur cadre pour qu'elles ne jurent pas avec le reste. */
+.zx-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.375rem;
+  line-height: 1;
+  border-radius: 12px;
+  background: rgba(27, 77, 110, .06);
+  border: 1px solid rgba(27, 77, 110, .10);
+  margin-bottom: .75rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. TÉMOIGNAGES
+   -------------------------------------------------------------------------- */
+.zx-stars {
+  color: #C98A3C !important;
+  font-size: 1rem !important;
+  letter-spacing: .12em;
+  text-shadow: none !important;
+  line-height: 1;
+}
+
+.zx-avatar-img {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-tertiary);
+}
+
+.zx-author small {
+  font-size: .78rem;
+  line-height: 1.35;
+}
+
+.zx-quote {
+  font-style: normal;
+  font-size: .9688rem;
+  line-height: 1.65;
+  margin: 1.125rem 0;
+}
+
+.zx-quote::before {
+  content: "« ";
+}
+
+.zx-quote::after {
+  content: " »";
+}
+
+.zx-results {
+  margin-top: 1.125rem;
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.zx-results div {
+  padding: .3rem 0;
+  font-size: .8125rem;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   11. TARIFS
+   -------------------------------------------------------------------------- */
+.zx-price {
+  font-size: clamp(2rem, 3.6vw, 2.5rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -.03em !important;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin: .75rem 0 1rem !important;
+}
+
+.zx-price small {
+  font-size: .875rem !important;
+  font-weight: 500 !important;
+  color: var(--text-tertiary) !important;
+  letter-spacing: 0;
+}
+
+.zx-plans {
+  align-items: stretch !important;
+}
+
+.zx-plans > .zx-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.zx-plans > .zx-card .zx-btn {
+  margin-top: auto;
+}
+
+/* Scale(1.02) sur la carte recommandée : décale l'alignement et floute le
+   texte sur certains écrans. On marque la recommandation autrement. */
+.zx-card.zx-reco {
+  transform: none !important;
+  border: 2px solid var(--primary) !important;
+  box-shadow: 0 10px 32px rgba(27, 77, 110, .14) !important;
+}
+
+.zx-card.zx-reco:hover {
+  transform: translateY(-2px) !important;
+}
+
+.zx-reco-tag {
+  background: var(--primary) !important;
+  font-size: .6875rem !important;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: .375rem .875rem !important;
+  top: -13px !important;
+  box-shadow: 0 4px 14px rgba(27, 77, 110, .28) !important;
+}
+
+/* --------------------------------------------------------------------------
+   12. FAQ
+   -------------------------------------------------------------------------- */
+.zx-faq {
+  max-width: 780px;
+}
+
+.zx-faq-item {
+  border-radius: 12px !important;
+  border-color: var(--border-light) !important;
+  margin-bottom: .75rem !important;
+}
+
+.zx-faq-item.active {
+  border-color: rgba(27, 77, 110, .22) !important;
+  box-shadow: var(--shadow-sm);
+}
+
+.zx-faq-question {
+  padding: 1.25rem 1.5rem !important;
+  font-size: 1rem !important;
+  font-weight: 600;
+  gap: 1rem;
+}
+
+.zx-faq-toggle {
+  flex: 0 0 auto;
+  font-size: 1.25rem !important;
+  color: var(--primary) !important;
+  font-weight: 400 !important;
+}
+
+.zx-faq-answer-content {
+  padding: 0 1.5rem 1.25rem !important;
+  font-size: .9375rem;
+}
+
+/* --------------------------------------------------------------------------
+   13. FORMULAIRE
+   -------------------------------------------------------------------------- */
+.zx-form-card {
+  border-radius: var(--radius-lg);
+  border-color: var(--border-light);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.zx-form-group {
+  margin-bottom: 1.25rem;
+}
+
+.zx-form-group label {
+  font-size: .875rem;
+  font-weight: 600;
+  margin-bottom: .4375rem;
+}
+
+.zx-form-group input,
+.zx-form-group select,
+.zx-form-group textarea {
+  min-height: 48px;
+  padding: .75rem 1rem;
+  font-size: 1rem;
+  border-radius: 10px;
+  background: #fff;
+  font-family: inherit;
+}
+
+.zx-form-group input::placeholder,
+.zx-form-group textarea::placeholder {
+  color: var(--text-placeholder);
+}
+
+/* --------------------------------------------------------------------------
+   14. BANDEAU CTA FINAL
+   -------------------------------------------------------------------------- */
+.zx-cta-final {
+  background: linear-gradient(140deg, #1B4D6E 0%, #143A54 60%, #17232D 100%) !important;
+  border-radius: 0;
+}
+
+.zx-cta-final .zx-h2 {
+  color: #fff !important;
+  letter-spacing: -.03em;
+}
+
+.zx-cta-final .zx-lead {
+  color: rgba(255, 255, 255, .78) !important;
+}
+
+/* Spécificité "a.zx-btn" : indispensable pour battre
+   .zx-btn:not(.zx-btn-ghost) de color-override.css (!important), sinon les
+   boutons du bandeau sombre repassent en navy sur fond navy (texte illisible). */
+.zx-cta-final a.zx-btn {
+  background: #fff !important;
+  color: var(--primary) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, .18);
+}
+
+.zx-cta-final a.zx-btn:hover {
+  background: #F4F7F9 !important;
+}
+
+.zx-cta-final .zx-btn-ghost {
+  background: rgba(255, 255, 255, .10) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, .30) !important;
+}
+
+.zx-cta-final .zx-checks span::before {
+  color: rgba(255, 255, 255, .85);
+}
+
+/* --------------------------------------------------------------------------
+   15. FOOTER
+   -------------------------------------------------------------------------- */
+.zx-footer {
+  padding: clamp(2.5rem, 5vw, 4rem) 2rem 2rem;
+  border-top-color: var(--border-light);
+}
+
+.zx-footer-grid {
+  max-width: 1200px;
+  gap: 2.5rem;
+}
+
+.zx-footer h4 {
+  font-size: .75rem;
+  letter-spacing: .08em;
+  color: var(--text-tertiary);
+  margin-bottom: .875rem;
+}
+
+.zx-footer a {
+  font-size: .875rem;
+}
+
+.zx-copy {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: .8125rem;
+}
+
+/* --------------------------------------------------------------------------
+   16. CHATBOT
+   Le widget référence --body-font: "Instrument Sans", police jamais chargée
+   → il s'affichait dans une sans-serif système, différente du site.
+   -------------------------------------------------------------------------- */
+.chatbot-widget {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  bottom: 20px;
+  right: 20px;
+}
+
+.chatbot-toggle {
+  width: 60px !important;
+  height: 60px !important;
+}
+
+.chatbot-toggle .chatbot-icon {
+  font-size: 28px !important;
+}
+
+.chatbot-window {
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(23, 35, 45, .20) !important;
+}
+
+@media (max-width: 520px) {
+  .chatbot-widget {
+    bottom: 12px;
+    right: 12px;
+  }
+
+  .chatbot-toggle {
+    width: 54px !important;
+    height: 54px !important;
+    animation: none !important;
+  }
+
+  .chatbot-window {
+    width: calc(100vw - 24px) !important;
+    max-width: none !important;
+    bottom: 74px !important;
+    height: calc(100dvh - 120px) !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   17. MOUVEMENT — respect de prefers-reduced-motion
+   Le CSS d'origine anime en boucle (pulse-ring sur le chatbot) sans
+   jamais consulter cette préférence.
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .zx-card:hover,
+  .zx-btn:hover {
+    transform: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   18. IMPRESSION
+   -------------------------------------------------------------------------- */
+@media print {
+  .zx-header,
+  .chatbot-widget,
+  .zx-burger {
+    display: none !important;
+  }
+
+  body {
+    color: #000;
+  }
+
+  .zx-h1,
+  .zx-h2,
+  .zx-h1 span {
+    color: #000 !important;
+    -webkit-text-fill-color: #000 !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. HÉROS EN DEUX COLONNES
+   Le héros était un bloc de texte centré sur 900 px, sans preuve visuelle.
+   On passe en deux colonnes : promesse à gauche, produit à droite, et on
+   ramène les 4 boutons concurrents à un CTA principal + un secondaire.
+   Compatible avec l'ancien markup : si .zx-hero-grid est absent, rien ne
+   s'applique.
+   -------------------------------------------------------------------------- */
+.zx-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.zx-hero-copy {
+  max-width: 640px;
+}
+
+.zx-hero-copy .zx-h1 {
+  text-align: left;
+}
+
+.zx-hero-copy .zx-lead {
+  margin: 0 0 2rem;
+  text-align: left;
+  max-width: 52ch;
+}
+
+.zx-hero-copy .zx-cta-row {
+  justify-content: flex-start !important;
+  margin-top: 0;
+}
+
+.zx-hero-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .625rem 1.5rem;
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  font-size: .875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.zx-hero-checks li {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+
+.zx-hero-checks li::before {
+  content: "✓";
+  color: var(--primary);
+  font-weight: 700;
+  font-size: .95em;
+}
+
+.zx-hero-visual img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 48px rgba(23, 35, 45, .12));
+}
+
+@media (max-width: 900px) {
+  .zx-hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .zx-hero-copy {
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .zx-hero-copy .zx-h1 {
+    text-align: center;
+  }
+
+  .zx-hero-copy .zx-lead {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+
+  .zx-hero-copy .zx-cta-row {
+    justify-content: center !important;
+  }
+
+  .zx-hero-checks {
+    justify-content: center;
+  }
+
+  .zx-hero-visual {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+}

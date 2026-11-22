@@ -4,7 +4,9 @@
 
 ---
 import '../styles/zx-styles.css';
+import Seo from '../components/Seo.astro';
 import { FORMSPREE_CONFIG, getFormspreeEndpoint } from '../config/formspree';
+import '../styles/overrides.css';
 ---
 
 <!DOCTYPE html>
@@ -12,11 +14,12 @@ import { FORMSPREE_CONFIG, getFormspreeEndpoint } from '../config/formspree';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact - ZyatrIA Global</title>
-  <meta name="description" content="Contactez ZyatrIA Global pour automatiser votre entreprise avec l'IA. Réponse sous 24h.">
+  <Seo title="Contact - ZyatrIA Global" description="Contactez ZyatrIA Global pour automatiser votre entreprise avec l'IA. Réponse sous 24h." image="/og-image.png" />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>import '../scripts/enhance.js';</script>
 </head>
 <body>
 

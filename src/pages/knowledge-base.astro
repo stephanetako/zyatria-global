@@ -3,6 +3,8 @@
 
 ---
 import '../styles/zx-styles.css';
+import Seo from '../components/Seo.astro';
+import '../styles/overrides.css';
 ---
 
 <!DOCTYPE html>
@@ -10,11 +12,12 @@ import '../styles/zx-styles.css';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Base de connaissances - ZyatrIA Global</title>
-  <meta name="description" content="FAQ, guides et ressources pour automatiser votre entreprise avec l'IA.">
+  <Seo title="Base de connaissances - ZyatrIA Global" description="FAQ, guides et ressources pour automatiser votre entreprise avec l'IA." image="/og-image.png" />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>import '../scripts/enhance.js';</script>
 </head>
 <body>
 

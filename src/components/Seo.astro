@@ -1,0 +1,97 @@
+---
+/**
+ * Seo.astro — métadonnées, partage social et données structurées.
+ *
+ * Pourquoi ce composant : les balises étaient recopiées à la main dans chaque
+ * page, et il manquait l'essentiel (Open Graph, Twitter Card, canonical,
+ * favicon, JSON-LD). Résultat : un lien partagé sur WhatsApp, LinkedIn ou
+ * Messenger s'affichait sans titre, sans description et sans image.
+ *
+ * Usage :
+ *   import Seo from '../components/Seo.astro';
+ *   <Seo title="..." description="..." image="/og-image-services.png" />
+ */
+interface Props {
+  /** Titre affiché dans l'onglet et dans les aperçus de partage. */
+  title: string;
+  /** Description utilisée par Google et les réseaux sociaux. */
+  description: string;
+  /** Chemin d'une image 1200×630 déjà présente dans public/. */
+  image?: string;
+  type?: 'website' | 'article';
+  /** true pour empêcher l'indexation (pages techniques, merci). */
+  noindex?: boolean;
+  /** false pour omettre le bloc Organization (utile sur les pages légales). */
+  organization?: boolean;
+}
+
+const {
+  title,
+  description,
+  image = '/og-image.png',
+  type = 'website',
+  noindex = false,
+  organization = true,
+} = Astro.props;
+
+// Domaine canonique : celui déclaré dans robots.txt et sitemap.xml.
+// Il diffère volontairement de l'URL de prévisualisation (*.pages.dev) pour
+// éviter que Google indexe les deux versions du site.
+const SITE = 'https://zyatria.global';
+
+const canonical = new URL(Astro.url.pathname, SITE).toString();
+const imageUrl = new URL(image, SITE).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE}/#organization`,
+  name: 'ZyatrIA Global',
+  alternateName: 'ZyatrIA',
+  url: SITE,
+  logo: `${SITE}/zyatria-global-logo-new.svg`,
+  image: `${SITE}/og-image.png`,
+  description:
+    "Conception et déploiement d'agents IA autonomes et d'automatisations pour les entreprises. Entreprise canadienne basée au Québec.",
+  email: 'contact@zyatria.com',
+  telephone: '+1-438-887-4507',
+  address: {
+    '@type': 'PostalAddress',
+    addressRegion: 'Québec',
+    addressCountry: 'CA',
+  },
+  areaServed: [
+    { '@type': 'Country', name: 'Canada' },
+    { '@type': 'Country', name: 'France' },
+  ],
+  knowsLanguage: ['fr-CA', 'en-CA', 'es', 'pt'],
+};
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="ZyatrIA Global" />
+<meta property="og:locale" content="fr_CA" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/favicon.svg" />
+<meta name="theme-color" content="#1B4D6E" />
+
+{organization && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

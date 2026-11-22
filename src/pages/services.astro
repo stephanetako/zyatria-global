@@ -4,7 +4,9 @@
 
 ---
 import '../styles/zx-styles.css';
+import Seo from '../components/Seo.astro';
 import { stripeLinks, getPaymentLink } from '../config/stripe-links';
+import '../styles/overrides.css';
 ---
 
 <!DOCTYPE html>
@@ -12,11 +14,12 @@ import { stripeLinks, getPaymentLink } from '../config/stripe-links';
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Services - ZyatrIA Global</title>
-  <meta name="description" content="Agents IA intelligents, automatisation avancée et déploiement rapide pour votre entreprise.">
+  <Seo title="Services - ZyatrIA Global" description="Agents IA intelligents, automatisation avancée et déploiement rapide pour votre entreprise." image="/og-image-services.png" />
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>import '../scripts/enhance.js';</script>
 </head>
 <body>
 
