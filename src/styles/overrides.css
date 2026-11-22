@@ -943,6 +943,17 @@ body .zx-card .zx-tag {
   filter: drop-shadow(0 24px 48px rgba(23, 35, 45, .12));
 }
 
+/* Les pages intérieures (services, tarifs, micro-agents) gardent un héros
+   simple sans visuel : on centre son contenu pour qu'il reste cohérent avec
+   l'accueil, sans dupliquer le markup. */
+.zx-sec.zx-hero > .zx-wrap:not(.zx-hero-grid) {
+  text-align: center;
+}
+
+.zx-sec.zx-hero > .zx-wrap:not(.zx-hero-grid) .zx-h1 {
+  text-align: center;
+}
+
 @media (max-width: 900px) {
   .zx-hero-grid {
     grid-template-columns: 1fr;
