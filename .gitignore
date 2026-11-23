@@ -33,3 +33,7 @@ lost+found/
 
 # astro cache
 .astro-cache/
+
+# Webflow CLI build scratch
+.tmp/
+wrangler.json

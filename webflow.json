@@ -1,18 +1,22 @@
 {
-    "cloud": {
-        "framework": "astro",
-        "project_id": "99e29677-a8c7-4328-9e12-9f345fcb0464"
-    },
-    "devlink": {
-        "rootDir": "./src/site-components",
-        "cssModules": true,
-        "fileExtensions": {
-            "js": "jsx"
-        }
-    },
-    "telemetry": {
-        "global": {
-            "allowTelemetry": true
-        }
+  "cloud": {
+    "framework": "astro",
+    "project_id": "99e29677-a8c7-4328-9e12-9f345fcb0464",
+    "workspace_id": "6973face4158b448ee1ad374",
+    "app_id": "fa0e03d5-1d78-4f4e-b391-90ea8bad0a59",
+    "environment_id": "d3b3d2b8-e20f-43f8-992f-947464579ea3"
+  },
+  "devlink": {
+    "rootDir": "./src/site-components",
+    "cssModules": true,
+    "fileExtensions": {
+      "js": "jsx"
     }
+  },
+  "telemetry": {
+    "global": {
+      "allowTelemetry": true
+    }
+  },
+  "siteId": "6b03cc7a468a77629120f337"
 }
