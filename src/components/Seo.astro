@@ -34,10 +34,16 @@ const {
   organization = true,
 } = Astro.props;
 
-// Domaine canonique : celui déclaré dans robots.txt et sitemap.xml.
-// Il diffère volontairement de l'URL de prévisualisation (*.pages.dev) pour
-// éviter que Google indexe les deux versions du site.
-const SITE = 'https://zyatria.global';
+// Domaine canonique.
+// 1. Si PUBLIC_SITE_URL est défini (variable d'environnement Cloudflare), on
+//    l'utilise : c'est là qu'on basculera le jour où un vrai domaine sera
+//    rattaché au projet.
+// 2. Sinon on prend l'origine réelle de la requête. Indispensable : les
+//    balises og:image et canonical doivent être ABSOLUES et pointer vers un
+//    hôte qui existe vraiment, sinon les aperçus de partage sont cassés.
+//    (Vérifié : zyatria.global ne résout pas dans le DNS.)
+const envSite = import.meta.env.PUBLIC_SITE_URL as string | undefined;
+const SITE = (envSite && envSite.trim() ? envSite.replace(/\/+$/, '') : Astro.url.origin);
 
 const canonical = new URL(Astro.url.pathname, SITE).toString();
 const imageUrl = new URL(image, SITE).toString();
