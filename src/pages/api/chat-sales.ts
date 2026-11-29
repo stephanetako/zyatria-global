@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import knowledgeBase from '../../data/knowledge-base.json';
 import salesScripts from '../../data/sales-scripts.json';
+import { clientIp, checkRateLimit, validateMessages, fetchWithTimeout, json, type MistralChatResponse } from '../../lib/chat-guard';
 
 // Stripe payment links
 const STRIPE_LINKS = {
@@ -218,15 +219,42 @@ Contact: ZyatrIA.contact@gmail.com | +1 438 887 4507`
 }
 
 export const POST: APIRoute = async ({ request }) => {
+  // 1. Limitation par IP, avant tout appel payant.
+  const ip = clientIp(request);
+  const limite = checkRateLimit(ip);
+  if (!limite.allowed) {
+    return json(
+      { error: 'Trop de requetes, merci de patienter.', retryAfter: limite.retryAfter },
+      429,
+      { 'Retry-After': String(limite.retryAfter ?? 60) }
+    );
+  }
+
   try {
-    const { message, conversationHistory = [], userProfile = {} } = await request.json();
-    
-    if (!message) {
-      return new Response(JSON.stringify({ error: 'Message requis' }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' }
-      });
+    let corps: { message?: unknown; conversationHistory?: unknown; userProfile?: Record<string, unknown> };
+    try {
+      corps = await request.json();
+    } catch {
+      return json({ error: 'Corps JSON invalide' }, 400);
     }
+
+    const message = typeof corps.message === 'string' ? corps.message.trim() : '';
+    if (message.length === 0) {
+      return json({ error: 'Message requis' }, 400);
+    }
+    if (message.length > 4_000) {
+      return json({ error: `Message trop long (${message.length}, maximum 4000)` }, 400);
+    }
+
+    const historiqueBrut = Array.isArray(corps.conversationHistory) ? corps.conversationHistory : [];
+    const controle = validateMessages(
+      [...historiqueBrut, { role: 'user', content: message }]
+    );
+    if ('error' in controle) {
+      return json({ error: controle.error }, 400);
+    }
+    const conversationHistory = controle.messages.slice(0, -1);
+    const userProfile = (corps.userProfile && typeof corps.userProfile === 'object') ? corps.userProfile : {};
     
     // Detect language
     const lang = detectLanguage(message);
@@ -252,57 +280,64 @@ export const POST: APIRoute = async ({ request }) => {
     // Fallback to AI response
     const systemPrompt = buildSalesPrompt(lang);
     const context = knowledgeBase.map(item => item.text).join('\n\n');
-    
+
     // Build conversation history
     const messages = [
       { role: 'system', content: `${systemPrompt}\n\nBASE DE CONNAISSANCES:\n${context}` },
-      ...conversationHistory.map((msg: any) => ({
-        role: msg.role,
-        content: msg.content
-      })),
+      ...conversationHistory,
       { role: 'user', content: message }
     ];
-    
-    // Call Mistral AI
-    const mistralResponse = await fetch('https://api.mistral.ai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${import.meta.env.MISTRAL_API_KEY}`
-      },
-      body: JSON.stringify({
-        model: 'mistral-small-latest',
-        messages,
-        temperature: 0.7,
-        max_tokens: 800
-      })
-    });
-    
-    if (!mistralResponse.ok) {
-      throw new Error('Erreur API Mistral');
+
+    // Call Mistral AI (borne dans le temps)
+    let mistralResponse: Response;
+    try {
+      mistralResponse = await fetchWithTimeout('https://api.mistral.ai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${import.meta.env.MISTRAL_API_KEY}`
+        },
+        body: JSON.stringify({
+          model: 'mistral-small-latest',
+          messages,
+          temperature: 0.7,
+          max_tokens: 800
+        })
+      }, 25_000);
+    } catch (erreurReseau) {
+      console.error('chat-sales: Mistral injoignable', erreurReseau);
+      return json({ error: 'Service momentanement indisponible.' }, 503);
     }
-    
-    const data = await mistralResponse.json();
-    const aiResponse = data.choices[0].message.content;
-    
-    return new Response(JSON.stringify({ 
+
+    if (!mistralResponse.ok) {
+      const detail = await mistralResponse.text().catch(() => '');
+      console.error('chat-sales: Mistral a refuse la requete', {
+        statut: mistralResponse.status,
+        detail: detail.slice(0, 300)
+      });
+      const statutClient = mistralResponse.status === 429 ? 429 : 502;
+      return json(
+        { error: statutClient === 429 ? 'Service sature, reessayez dans un instant.' : 'Le service de reponse est indisponible.' },
+        statutClient
+      );
+    }
+
+    const data = (await mistralResponse.json()) as MistralChatResponse;
+    const aiResponse = data.choices?.[0]?.message?.content;
+    if (typeof aiResponse !== 'string' || aiResponse.length === 0) {
+      console.error('chat-sales: reponse Mistral vide');
+      return json({ error: 'Reponse vide du modele.' }, 502);
+    }
+
+    return json({
       response: aiResponse,
       intent,
       objection,
       lang
-    }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' }
     });
-    
+
   } catch (error) {
     console.error('Erreur chat sales:', error);
-    return new Response(JSON.stringify({ 
-      error: 'Erreur serveur',
-      details: error instanceof Error ? error.message : 'Erreur inconnue'
-    }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    return json({ error: 'Erreur serveur' }, 500);
   }
 };
